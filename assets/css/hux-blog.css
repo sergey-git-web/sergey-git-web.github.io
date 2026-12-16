@@ -1718,7 +1718,7 @@ img::-moz-selection {
   overflow-y: hidden;
 }
 
-/* Photo Grid Custom Styles */
+/* Photo Grid Custom Styles
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1735,4 +1735,54 @@ img::-moz-selection {
 
 .photo-grid img:hover {
   transform: scale(1.2);
+} */
+
+/* Custom style for wide/standalone photos */
+.photo-single {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.photo-single img {
+  max-width: 1000px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.photo-single img:hover {
+  transform: scale(1.02);
+}
+
+/* new styles for phot grid */
+
+.photo-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.photo-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.photo-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.photo-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.photo-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.photo-grid img:hover {
+  transform: scale(1.05);
 }
