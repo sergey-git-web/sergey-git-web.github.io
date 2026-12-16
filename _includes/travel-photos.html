@@ -1,0 +1,21 @@
+{%- assign photo_ids = include.ids | split: "," -%}
+{%- assign titles = include.titles | split: "|" -%}
+<figure class="travel-photos">
+  <div class="photo-grid photo-grid-{{ photo_ids.size }}">
+    {%- for photo_id in photo_ids -%}
+      {%- assign key = photo_id | strip -%}
+      {%- assign description = page.photos[key] | escape -%}
+      {%- assign src = page.photo_dir | append: "/" | append: key | append: ".jpg" | relative_url -%}
+      {%- if page.photo_revision -%}
+        {%- assign src = src | append: "?v=" | append: page.photo_revision -%}
+      {%- endif -%}
+      {%- assign photo_title = titles[forloop.index0] | default: titles.first | default: include.caption -%}
+      <a href="{{ src | escape }}" data-lightbox="travel" data-alt="{{ description }}"{% if photo_title %} data-title="{{ photo_title | escape }}"{% endif %}>
+        <img src="{{ src | escape }}" alt="{{ description }}"{% unless key == "01" %} loading="lazy"{% endunless %}>
+      </a>
+    {%- endfor -%}
+  </div>
+  {%- if include.caption %}
+  <figcaption><em>{{ include.caption | escape }}</em></figcaption>
+  {%- endif %}
+</figure>

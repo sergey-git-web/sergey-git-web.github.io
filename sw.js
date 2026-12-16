@@ -160,6 +160,9 @@ var fetchHelper = {
  *  void respondWith(Promise<Response> r);
  */
 self.addEventListener('fetch', event => {
+  // Always show the current Jekyll preview during local editing.
+  if (['localhost', '127.0.0.1', '[::1]'].includes(self.location.hostname)) return;
+
   // logs for debugging
   //console.log(`fetch ${event.request.url}`)
   //console.log(` - type: ${event.request.type}; destination: ${event.request.destination}`)

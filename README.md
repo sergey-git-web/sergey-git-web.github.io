@@ -8,8 +8,6 @@
 $ bundle install 
 ```
 
-3. Serve the website (`localhost:4000` by default):
+3. Run `npm start` to preview the site at [localhost:4000](http://127.0.0.1:4000/), including posts marked `published: false`.
 
-```sh
-$ bundle exec jekyll serve  # alternatively, npm start
-```
+   To see only published posts, run `bundle exec jekyll serve`. The normal `bundle exec jekyll build` also skips unpublished posts. Files under `img/` are copied in both modes.

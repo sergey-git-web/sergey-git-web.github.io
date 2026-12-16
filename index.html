@@ -4,8 +4,12 @@ description: "Блог о жизни семьи с детьми"
 ---
 
 {% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
+<div class="post-preview{% if post.photo_cover %} travel-preview{% endif %}">
+    <a href="{{ post.url | prepend: site.baseurl }}{% if post.photo_revision and post.published == false %}?preview={{ post.photo_revision }}{% endif %}">
+        {% if post.photo_cover %}
+        {% assign cover = post.photo_dir | append: "/" | append: post.photo_cover | append: ".jpg" | relative_url %}
+        <img class="travel-cover" src="{{ cover | escape }}{% if post.photo_revision %}?v={{ post.photo_revision }}{% endif %}" alt="" width="216" height="144"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        {% endif %}
         <h2 class="post-title">
             {{ post.title }}
         </h2>
@@ -15,7 +19,9 @@ description: "Блог о жизни семьи с детьми"
         </h3>
         {% endif %}
         <div class="post-content-preview">
-            {% if post.lang == 'en' %}
+            {% if post.photo_dir %}
+                {{ post.excerpt | strip_html | strip }}
+            {% elsif post.lang == 'en' %}
                 {{ post.content | strip_html | truncate:300 }}
             {% else %}
                 {{ post.content | strip_html | truncate:200 }}

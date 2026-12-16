@@ -1,0 +1,32 @@
+<style>
+  .travel-photos { margin: 1.2em 0; }
+  .travel-heading small {
+    display: inline-block;
+    margin-left: .4em;
+    font-size: .58em;
+    font-weight: 400;
+    color: #656565;
+    white-space: nowrap;
+  }
+  .travel-photos .photo-grid { align-items: center; grid-template-columns: minmax(0, 1fr); }
+  .travel-photos .photo-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .travel-photos .photo-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .travel-photos a { display: block; min-width: 0; }
+  .travel-photos .photo-grid-1 a { width: fit-content; max-width: 100%; margin: auto; }
+  .travel-photos img { margin: 0 auto; }
+  .travel-photos img:hover { transform: scale(1.05); }
+  .travel-photos .photo-grid-1 img { width: auto; max-height: 85vh; object-fit: contain; }
+  .travel-photos figcaption {
+    margin: .65em auto 0;
+    max-width: 65ch;
+    text-align: center;
+    font-size: .95em;
+    line-height: 1.5;
+    text-wrap: pretty;
+    color: #555;
+  }
+  @media (max-width: 600px) {
+    .travel-photos .photo-grid { grid-template-columns: 1fr; }
+    .travel-photos img:hover { transform: none; }
+  }
+</style>
