@@ -5,6 +5,10 @@ author:       "Sergey"
 header-style: text
 catalog:      true
 published:    true
+photo_dir:    img/8_death_valley
+photo_cover:  "DSC00675"
+photo_extension: jpeg
+excerpt:      "Январь – февраль 2024 · 28 фотографий"
 tags:
     - Death Valley
     - Dodge Challenger 

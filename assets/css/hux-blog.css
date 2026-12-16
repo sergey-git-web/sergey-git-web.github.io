@@ -1718,25 +1718,6 @@ img::-moz-selection {
   overflow-y: hidden;
 }
 
-/* Photo Grid Custom Styles
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.photo-grid img {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.photo-grid img:hover {
-  transform: scale(1.2);
-} */
-
 /* Custom style for wide/standalone photos */
 .photo-single {
   text-align: center;
@@ -1756,10 +1737,11 @@ img::-moz-selection {
   transform: scale(1.02);
 }
 
-/* new styles for phot grid */
+/* Older galleries use four columns without a modifier. */
 
 .photo-grid {
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1769,10 +1751,6 @@ img::-moz-selection {
 
 .photo-grid-3 {
   grid-template-columns: repeat(3, 1fr);
-}
-
-.photo-grid-4 {
-  grid-template-columns: repeat(4, 1fr);
 }
 
 .photo-grid img {
